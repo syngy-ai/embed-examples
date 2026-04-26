@@ -55,7 +55,7 @@ onMounted(async () => {
         }),
       })
       const data = await response.json()
-      return data.token
+      return data.embedAccessToken
     },
     extendsUiTools: [
       {
@@ -90,7 +90,7 @@ onBeforeUnmount(() => {
   <main class="page">
     <section class="host-pane">
       <h1>Vue Host App</h1>
-      <p>Botworks can use browser-side UI tools to read and update the current document.</p>
+      <p>octopus can use browser-side UI tools to read and update the current document.</p>
       <textarea v-model="documentText" />
     </section>
     <aside class="embed-pane">

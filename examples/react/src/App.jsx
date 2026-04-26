@@ -61,7 +61,7 @@ export default function App() {
             }),
           })
           const data = await response.json()
-          return data.token
+          return data.embedAccessToken
         },
         extendsUiTools: [
           {
@@ -86,7 +86,7 @@ export default function App() {
     }
 
     boot().catch((error) => {
-      console.error('Failed to initialize Botworks embed example', error)
+      console.error('Failed to initialize octopus embed example', error)
     })
 
     return () => {
@@ -101,7 +101,7 @@ export default function App() {
     <main className="page">
       <section className="host-pane">
         <h1>React Host App</h1>
-        <p>Botworks can read and write the current document through browser-side UI tools.</p>
+        <p>octopus can read and write the current document through browser-side UI tools.</p>
         <textarea value={documentText} onChange={(event) => setDocumentText(event.target.value)} />
       </section>
       <aside className="embed-pane">

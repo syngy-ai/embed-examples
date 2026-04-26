@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Botworks Plain HTML Embed Example</title>
+    <title>octopus Plain HTML Embed Example</title>
     <style>
       body {
         margin: 0;
@@ -39,7 +39,7 @@
         padding: 16px;
       }
 
-      #botworks-employee {
+      #octopus-employee {
         height: calc(100vh - 32px);
         border-radius: 20px;
         overflow: hidden;
@@ -52,7 +52,7 @@
     <div class="shell">
       <section class="editor">
         <h1>Document Workspace</h1>
-        <p>This mock host app exposes browser-side document tools to Botworks.</p>
+        <p>This mock host app exposes browser-side document tools to octopus.</p>
         <textarea id="document-editor">Quarterly planning draft...
 
 - Review current OKRs
@@ -61,7 +61,7 @@
 </textarea>
       </section>
       <aside class="sidebar">
-        <div id="botworks-employee"></div>
+        <div id="octopus-employee"></div>
       </aside>
     </div>
 
@@ -74,18 +74,19 @@
         externalConversationId: 'doc_plain_html_example',
         layout: {
           mode: 'inline',
-          mountTarget: '#botworks-employee',
+          mountTarget: '#octopus-employee',
         },
         getEmbedAccessToken: async () => {
-          const response = await fetch('/api/botworks/embed-token', {
+          const response = await fetch('/api/octopus/embed-access-token', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
+              stationId: 'YOUR_STATION_ID',
               externalConversationId: 'doc_plain_html_example',
             }),
           })
           const data = await response.json()
-          return data.token
+          return data.embedAccessToken
         },
         extendsUiTools: [
           {
